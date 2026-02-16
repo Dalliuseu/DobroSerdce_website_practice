@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Благотворительный фонд "Доброе сердце"</title>
+    <meta name="description" content="Помогаем детям и пожилым людям по всей России">
+    
+    <!-- Подключение Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Общие стили и сброс */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+        }
+
+        /* Шапка сайта */
+        #header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #f1c40f;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo span {
+            color: #f1c40f;
+            font-weight: 300;
+        }
+
+        /* Навигация */
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn i {
+            font-size: 1.1rem;
+        }
+
+        .nav-btn:hover {
+            background: #f1c40f;
+            color: #2c3e50;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            border-color: transparent;
+        }
+
+        .nav-btn.active {
+            background: #f1c40f;
+            color: #2c3e50;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Основной контент */
+        #main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: calc(100vh - 300px);
+        }
+
+        /* Секции контента */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Главная секция */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #f1c40f;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(241, 196, 15, 0.4);
+            background: #f39c12;
+        }
+
+        /* Карточки статистики */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-card i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* О нас */
+        .about-content {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-content h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .mission-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .value-item i {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .value-item h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        /* Проекты */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .project-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .project-content p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #9b59b6);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .project-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Как помочь */
+        .help-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .help-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .help-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .help-card i {
+            font-size: 3.5rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .help-card h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .help-card p {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+        }
+
+        .help-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .help-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Контакты */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: #3498db;
+            width: 40px;
+            height: 40px;
+            background: #e8f4fc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-item p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background: #2980b9;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Подвал */
+        #footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .footer-section h3 {
+            color: #f1c40f;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            color: #bdc3c7;
+            line-height: 1.8;
+        }
+
+        .footer-section i {
+            margin-right: 10px;
+            color: #f1c40f;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-menu {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <div id="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <h1>Доброе <span>Сердце</span></h1>
+            </div>
+            
+            <!-- Навигационные вкладки -->
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="showSection('home')">
+                    <i class="fas fa-home"></i> Главная
+                </button>
+                <button class="nav-btn" onclick="showSection('about')">
+                    <i class="fas fa-info-circle"></i> О нас
+                </button>
+                <button class="nav-btn" onclick="showSection('projects')">
+                    <i class="fas fa-project-diagram"></i> Проекты
+                </button>
+                <button class="nav-btn" onclick="showSection('help')">
+                    <i class="fas fa-hand-holding-heart"></i> Как помочь
+                </button>
+                <button class="nav-btn" onclick="showSection('contact')">
+                    <i class="fas fa-envelope"></i> Контакты
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div id="main">
+        <!-- Главная страница -->
+        <section id="home" class="content-section active-section">
+            <div class="hero">
+                <h1>Добро пожаловать в наш фонд</h1>
+                <p>Вместе мы можем изменить мир к лучшему. Каждый день мы помогаем тем, кто нуждается в поддержке.</p>
+                <button class="cta-button" onclick="showSection('help')">
+                    <i class="fas fa-heart"></i> Хочу помочь
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Счастливых детей</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Волонтеров</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Активных проектов</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city"></i>
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Регионов России</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- О нас -->
+        <section id="about" class="content-section">
+            <div class="about-content">
+                <h2>О нашем фонде</h2>
+                <p class="mission-text">
+                    Благотворительный фонд "Доброе сердце" создан в 2010 году с целью помощи детям, 
+                    оказавшимся в трудной жизненной ситуации, и поддержки пожилых людей. 
+                    Наша миссия — сделать мир добрее, а помощь — доступнее каждому, кто в ней нуждается.
+                </p>
+                
+                <div class="values">
+                    <div class="value-item">
+                        <i class="fas fa-heart"></i>
+                        <h3>Доброта</h3>
+                        <p>Мы верим, что доброта спасает мир</p>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Честность</h3>
+                        <p>Прозрачность всех операций и отчетов</p>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-users"></i>
+                        <h3>Команда</h3>
+                        <p>Только вместе мы можем больше</p>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-star"></i>
+                        <h3>Качество</h3>
+                        <p>Максимальная эффективность помощи</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Проекты -->
+        <section id="projects" class="content-section">
+            <h1 style="font-size: 2.5rem; color: #2c3e50; margin-bottom: 30px; text-align: center;">
+                Наши проекты
+            </h1>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image" style="background-image: linear-gradient(135deg, #667eea, #764ba2);">
+                        <!-- Здесь будет изображение -->
+                    </div>
+                    <div class="project-content">
+                        <h3>Детские улыбки</h3>
+                        <p>Помощь детям в детских домах и интернатах. Организация праздников, закупка необходимых вещей.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                        <div class="project-stats">
+                            <span>Собрано: 750 000 ₽</span>
+                            <span>Цель: 1 000 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image" style="background-image: linear-gradient(135deg, #e74c3c, #c0392b);">
+                        <!-- Здесь будет изображение -->
+                    </div>
+                    <div class="project-content">
+                        <h3>Забота о старших</h3>
+                        <p>Помощь пожилым людям: продукты, лекарства, внимание и забота.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                        <div class="project-stats">
+                            <span>Собрано: 450 000 ₽</span>
+                            <span>Цель: 750 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image" style="background-image: linear-gradient(135deg, #2ecc71, #27ae60);">
+                        <!-- Здесь будет изображение -->
+                    </div>
+                    <div class="project-content">
+                        <h3>Зеленая планета</h3>
+                        <p>Экологические инициативы и озеленение городов.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                        <div class="project-stats">
+                            <span>Собрано: 320 000 ₽</span>
+                            <span>Цель: 700 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Как помочь -->
+        <section id="help" class="content-section">
+            <h1 style="font-size: 2.5rem; color: #2c3e50; margin-bottom: 30px; text-align: center;">
+                Как вы можете помочь
+            </h1>
+            
+            <div class="help-options">
+                <div class="help-card">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Финансовая помощь</h3>
+                    <p>Любая сумма важна. Ваше пожертвование поможет оплатить лечение, купить необходимые вещи.</p>
+                    <button class="help-button" onclick="alert('Спасибо за желание помочь! В реальном проекте здесь была бы форма оплаты.')">
+                        Пожертвовать
+                    </button>
+                </div>
+
+                <div class="help-card">
+                    <i class="fas fa-hands"></i>
+                    <h3>Стать волонтером</h3>
+                    <p>Подарите свое время и внимание тем, кто в этом нуждается.</p>
+                    <button class="help-button" onclick="alert('Спасибо за интерес к волонтерству! Мы свяжемся с вами.')">
+                        Заполнить анкету
+                    </button>
+                </div>
+
+                <div class="help-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Вещевая помощь</h3>
+                    <p>Мы принимаем одежду, игрушки, книги и другие необходимые вещи.</p>
+                    <button class="help-button" onclick="alert('Спасибо! Пункты приема: ул. Добрая, 15 (ежедневно с 10:00 до 20:00)')">
+                        Узнать адреса
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contact" class="content-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Свяжитесь с нами</h2>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>г. Москва, ул. Добрая, д. 15, офис 205</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+7 (495) 123-45-67</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@dobroserdce.ru</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <p>Пн-Пт: 9:00 - 18:00</p>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Спасибо за сообщение! Мы ответим вам в ближайшее время.'); this.reset();">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Телефон">
+                    <textarea placeholder="Ваше сообщение" required></textarea>
+                    <button type="submit" class="submit-btn">Отправить сообщение</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Подвал сайта -->
+    <div id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О фонде</h3>
+                <p>Благотворительный фонд "Доброе сердце" помогает детям и пожилым людям по всей России с 2010 года.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Быстрые ссылки</h3>
+                <p><i class="fas fa-chevron-right"></i> <a href="#" onclick="showSection('home'); return false;" style="color: #bdc3c7; text-decoration: none;">Главная</a></p>
+                <p><i class="fas fa-chevron-right"></i> <a href="#" onclick="showSection('projects'); return false;" style="color: #bdc3c7; text-decoration: none;">Проекты</a></p>
+                <p><i class="fas fa-chevron-right"></i> <a href="#" onclick="showSection('help'); return false;" style="color: #bdc3c7; text-decoration: none;">Как помочь</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@dobroserdce.ru</p>
+                <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Добрая, 15</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Реквизиты</h3>
+                <p>ИНН 1234567890</p>
+                <p>КПП 123456789</p>
+                <p>р/с 40703810700000000000</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Благотворительный фонд "Доброе сердце". Все права защищены.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Сделано с <i class="fas fa-heart" style="color: #f1c40f;"></i> для добрых дел</p>
+        </div>
+    </div>
+
+    <!-- Скрипт для переключения вкладок -->
+    <script>
+        function showSection(sectionId) {
+            // Скрываем все секции
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active-section');
+            });
+            
+            // Показываем выбранную секцию
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.add('active-section');
+            }
+            
+            // Обновляем активное состояние кнопок
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Находим и активируем соответствующую кнопку
+            const activeButton = Array.from(buttons).find(button => {
+                return button.getAttribute('onclick')?.includes(sectionId);
+            });
+            
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+            
+            // Плавная прокрутка к началу контента
+            document.getElementById('main').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Добавляем обработчики для ссылок в подвале
+        document.querySelectorAll('.footer-section a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = link.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
+                if (sectionId) {
+                    showSection(sectionId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
